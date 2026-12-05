@@ -1,0 +1,11 @@
+import { execFileSync } from 'node:child_process';
+import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import ts from 'typescript';
+import { build } from 'vite';
+execFileSync(process.execPath, [resolve('node_modules/typescript/bin/tsc'), '-p', 'tsconfig.main.json'], { stdio: 'inherit' });
+await build();
+mkdirSync('build/main', { recursive: true });
+const preload = ts.transpileModule(readFileSync('src/main/preload.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } });
+writeFileSync('build/main/preload.cjs', preload.outputText);
+console.log('Main, isolated preload and renderer built.');

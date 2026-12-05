@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "outDir": "build", "rootDir": "src", "types": ["node"], "declaration": false },
+  "include": ["src/main/**/*.ts", "src/core/**/*.ts", "src/shared/**/*.ts"]
+}

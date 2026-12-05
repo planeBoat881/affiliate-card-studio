@@ -1,0 +1,41 @@
+{
+  "name": "affiliate-card-studio",
+  "productName": "Affiliate Card Studio",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Local desktop studio for shareable card images and static-site ZIPs",
+  "type": "module",
+  "main": "build/main/main.js",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests scripts",
+    "test": "vitest run",
+    "build": "node scripts/build.mjs",
+    "start": "electron .",
+    "test:e2e": "playwright test",
+    "package": "node scripts/package.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.64.1",
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.2.1",
+    "electron": "45.2.2",
+    "eslint": "10.14.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.1",
+    "vite": "8.3.5",
+    "vitest": "5.1.0"
+  },
+  "overrides": {
+    "minimatch": "11.0.1"
+  }
+}
